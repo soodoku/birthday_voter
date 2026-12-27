@@ -20,6 +20,15 @@ test_that("days to birthday is signed and positive when the birthday follows the
   expect_equal(days_to_birthday(d("1990-11-01"), d("2012-11-06")), -5L)
 })
 
+test_that("the week before includes birthdays one to seven days before Election Day", {
+  election <- d("2016-11-08")
+  birthdays <- seq(d("1980-10-31"), d("1980-11-15"), by = "day")
+  shift <- days_to_birthday(birthdays, election)
+  expect_equal(birthdays[shift %in% summary_windows$week_before], d("1980-11-01") + 0:6)
+  expect_equal(birthdays[shift %in% summary_windows$day_before], d("1980-11-07"))
+  expect_equal(birthdays[shift %in% summary_windows$birthday], d("1980-11-08"))
+})
+
 test_that("days to birthday wraps around the new year to the nearest birthday", {
   expect_equal(days_to_birthday(d("1980-01-02"), d("2016-12-31")), 2L)
   expect_equal(days_to_birthday(d("1980-12-30"), d("2017-01-01")), -2L)
