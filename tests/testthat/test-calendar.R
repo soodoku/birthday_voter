@@ -46,3 +46,10 @@ test_that("functions are vectorised and propagate missing dates", {
   expect_equal(out, c(18L, NA_integer_))
   expect_equal(days_to_birthday(d(NA), d("2018-01-01")), NA_integer_)
 })
+
+test_that("a single leap-day birth can be compared with several elections", {
+  dob <- d("2000-02-29")
+  dates <- d(c("2025-03-01", "2024-02-29", NA))
+  expect_equal(age_on(dob, dates), c(25L, 24L, NA_integer_))
+  expect_equal(days_to_birthday(dob, dates), c(0L, 0L, NA_integer_))
+})

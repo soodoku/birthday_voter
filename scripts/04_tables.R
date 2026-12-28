@@ -101,6 +101,7 @@ values <- c(
   window = event_window,
   weekPooled = pts(-pooled_week$estimate), weekPooledSe = pts(pooled_week$std_error),
   dayPooled = pts(-pooled_day$estimate), dayPooledSe = pts(pooled_day$std_error),
+  fewerPerMillion = round(-pooled_day$estimate * 1e6 / 365),
   dayPooledRate = pct(pooled_day$rate),
   dayPooledRelative = pct(-pooled_day$estimate / pooled_day$rate, 1),
   birthdayPooled = pts(pooled_birthday$estimate), birthdayPooledSe = pts(pooled_birthday$std_error),

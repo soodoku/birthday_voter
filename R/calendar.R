@@ -7,6 +7,7 @@ is_leap_year <- function(year) (year %% 4L == 0L & year %% 100L != 0L) | year %%
 
 # A 29 February birthday falls on 1 March in common years.
 birthday_in_year <- function(dob, year) {
+  if (length(dob) == 1L) dob <- rep(dob, length(year))
   lt <- as.POSIXlt(dob)
   month <- lt$mon + 1L
   day <- lt$mday
@@ -26,7 +27,8 @@ age_on <- function(dob, date) {
 # comes after the date. Ties at half a year resolve to the earlier birthday.
 days_to_birthday <- function(dob, date) {
   year <- as.POSIXlt(date)$year + 1900L
-  gaps <- vapply(-1:1, \(k) as.integer(birthday_in_year(dob, year + k) - date), integer(length(dob)))
+  n <- max(length(dob), length(date))
+  gaps <- vapply(-1:1, \(k) as.integer(birthday_in_year(dob, year + k) - date), integer(n))
   gaps <- matrix(gaps, ncol = 3L)
   pick <- max.col(-abs(gaps), ties.method = "first")
   gaps[cbind(seq_len(nrow(gaps)), pick)]
