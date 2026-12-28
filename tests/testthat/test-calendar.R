@@ -20,6 +20,15 @@ test_that("days to birthday is signed and positive when the birthday follows the
   expect_equal(days_to_birthday(d("1990-11-01"), d("2012-11-06")), -5L)
 })
 
+test_that("the week before includes birthdays one to seven days before Election Day", {
+  election <- d("2016-11-08")
+  birthdays <- seq(d("1980-10-31"), d("1980-11-15"), by = "day")
+  shift <- days_to_birthday(birthdays, election)
+  expect_equal(birthdays[shift %in% summary_windows$week_before], d("1980-11-01") + 0:6)
+  expect_equal(birthdays[shift %in% summary_windows$day_before], d("1980-11-07"))
+  expect_equal(birthdays[shift %in% summary_windows$birthday], d("1980-11-08"))
+})
+
 test_that("days to birthday wraps around the new year to the nearest birthday", {
   expect_equal(days_to_birthday(d("1980-01-02"), d("2016-12-31")), 2L)
   expect_equal(days_to_birthday(d("1980-12-30"), d("2017-01-01")), -2L)
@@ -36,4 +45,11 @@ test_that("functions are vectorised and propagate missing dates", {
   out <- age_on(d(c("2000-01-01", NA)), d("2018-01-01"))
   expect_equal(out, c(18L, NA_integer_))
   expect_equal(days_to_birthday(d(NA), d("2018-01-01")), NA_integer_)
+})
+
+test_that("a single leap-day birth can be compared with several elections", {
+  dob <- d("2000-02-29")
+  dates <- d(c("2025-03-01", "2024-02-29", NA))
+  expect_equal(age_on(dob, dates), c(25L, 24L, NA_integer_))
+  expect_equal(days_to_birthday(dob, dates), c(0L, 0L, NA_integer_))
 })

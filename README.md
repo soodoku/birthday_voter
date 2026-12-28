@@ -24,7 +24,7 @@ calendar birth date.
 
 A birthday in the days before Election Day lowers turnout, by about half a percentage point when it is the day
 before, in all three states. The loss is in voting in person. An Election Day birthday changes turnout little:
-people who would have voted at the polls vote early or by mail instead. The pattern was first seen in Florida's
+the pattern is consistent with a shift from the polls to early or mail voting. The pattern was first seen in Florida's
 2006–2016 elections and recurs in the elections that were not used to find it.
 
 ![Turnout by days between birthday and Election Day](figs/turnout.png)

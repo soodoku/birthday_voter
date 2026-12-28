@@ -73,9 +73,8 @@ event_days <- function(fit, cells, outcome) {
     dplyr::left_join(treated, by = c(shift = "days"))
 }
 
-# Summaries of the daily estimates: the average over the week before the
-# birthday, the day before, and Election Day itself, with standard errors
-# from the clustered covariance of the daily coefficients.
+# Negative days are birthdays before Election Day. The variance of each
+# average uses the clustered covariance of the daily coefficients.
 # The week was chosen after seeing Florida; three days and two weeks show how much the choice matters.
 summary_windows <- list(
   week_before = -7:-1, day_before = -1L, birthday = 0L, three_days_before = -3:-1, two_weeks_before = -14:-1
